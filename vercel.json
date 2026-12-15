@@ -1,12 +1,9 @@
+
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/*.py": {
-      "runtime": "python3.12"
+    "api/predict.py": {
+      "includeFiles": "model/sonar_svc_pipeline.joblib"
     }
-  },
-  "routes": [
-    { "src": "/api/(.*)", "dest": "/api/$1.py" },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
-  ]
+  }
 }
